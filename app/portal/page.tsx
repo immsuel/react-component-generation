@@ -31,9 +31,9 @@ const CATEGORIES = [
 
 const PRIORITIES = [
     { id: "low", label: "Low", hint: "Standard inquiry", baseHours: 48 },
-    { id: "medium", label: "Medium", hint: "Normal priority", baseHours: 24 },
-    { id: "high", label: "High", hint: "Impacts workflow", baseHours: 8 },
-    { id: "urgent", label: "Urgent", hint: "Critical system block", baseHours: 4 },
+    { id: "medium", label: "Medium", hint: "Normal priority", baseHours: 36 },
+    { id: "high", label: "High", hint: "Impacts workflow", baseHours: 24 },
+    { id: "urgent", label: "Urgent", hint: "Critical system block", baseHours: 12 },
 ]
 
 // ─── ETA Helper Functions ───────────────────────────────────────────────────
@@ -480,7 +480,7 @@ export default function ClientPortalPage() {
                             <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-2xl p-4 max-w-xl mx-auto mb-6 flex items-center gap-3 text-left">
                                 <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0" />
                                 <div className="text-xs text-emerald-300">
-                                    <strong>No Hours Deducted:</strong> This request falls under our system maintenance and reliability guarantee and was not billed against your monthly retainer.
+                                    <strong>No Hours Deducted:</strong> This request falls under our system maintenance and reliability guarantee and was not billed against your retainer.
                                 </div>
                             </div>
                         ) : null}
@@ -507,7 +507,7 @@ export default function ClientPortalPage() {
                                     {submittedData.hoursDeducted > 0 ? `-${submittedData.hoursDeducted} hrs` : "0 hrs"}
                                 </div>
                                 <div className="text-[10px] text-slate-400 mt-1">
-                                    {submittedData.isExempt ? "Covered by warranty" : "From monthly balance"}
+                                    {submittedData.isExempt ? "Covered by warranty" : "From balance"}
                                 </div>
                             </div>
 
@@ -532,7 +532,7 @@ export default function ClientPortalPage() {
                                     <span>Overtime Hours Incurred</span>
                                 </div>
                                 <p className="text-xs text-slate-300 leading-relaxed mb-4">
-                                    This ticket exceeds your available monthly balance by{" "}
+                                    This ticket exceeds your available balance by{" "}
                                     <strong>{submittedData.overtimeHours} hour(s)</strong>. Overtime is billed at{" "}
                                     <strong>R400 / hr</strong> (Total:{" "}
                                     <strong className="text-white">R{submittedData.overtimeAmount}</strong>).
