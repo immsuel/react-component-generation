@@ -3,7 +3,7 @@ import { NextResponse } from "next/server"
 import { createClient } from "@supabase/supabase-js"
 
 const OVERTIME_RATE_ZAR = 400 // R400 per hour
-const DEFAULT_MONTHLY_HOURS = 12.0
+const DEFAULT_MONTHLY_HOURS = 1.0
 
 // Categories that DO NOT deduct hours from client retainers
 const EXEMPT_CATEGORIES = ["bug", "automation_failure", "general"]
@@ -211,7 +211,7 @@ Return ONLY a valid JSON object matching this schema:
 
   try {
     const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
