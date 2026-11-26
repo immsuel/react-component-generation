@@ -166,7 +166,7 @@ async function broadcastTicketToDiscord(params: {
   }
 }
 
-// ── 1. Call Google Gemini to estimate hours (Minimum 2.0 Hours) ──────────────
+// ── 1. Call Google Gemini to estimate hours (Minimum 4.0 Hours) ──────────────
 async function estimateHoursWithGemini(ticket: {
   title: string
   description: string
@@ -177,19 +177,19 @@ async function estimateHoursWithGemini(ticket: {
 
   if (!apiKey) {
     const fallbackEstimates: Record<string, number> = {
-      bug: 1.0,
-      automation_failure: 1.0,
-      feature_request: 2.0,
-      integration: 2.25,
-      maintenance: 1.0,
-      general: 1.0,
+      bug: 4.0,
+      automation_failure: 4.0,
+      feature_request: 4.0,
+      integration: 4.5,
+      maintenance: 4.0,
+      general: 4.0,
     }
-    const base = fallbackEstimates[ticket.category] || 2.0
+    const base = fallbackEstimates[ticket.category] || 4.0
     const multiplier = ticket.priority === "urgent" ? 1.5 : ticket.priority === "high" ? 1.25 : 1.0
-    const est = Math.max(1.0, Math.round(base * multiplier * 2) / 2)
+    const est = Math.max(4.0, Math.round(base * multiplier * 2) / 2)
     return {
       estimated_hours: est,
-      reasoning: "Heuristic baseline estimate based on category and priority (minimum 1.0 hours applied).",
+      reasoning: "Heuristic baseline estimate based on category and priority (minimum 4.0 hours applied).",
     }
   }
 
@@ -201,11 +201,11 @@ Ticket details:
 - Priority: "${ticket.priority}"
 
 Please provide a realistic development time estimate. Account for code review, testing, debugging, and deployment.
-IMPORTANT: The minimum possible estimate for any ticket is 1.0 hours. Estimates should realistically range from 1.0 to 8 hours in 0.5 hour increments.
+IMPORTANT: The minimum possible estimate for any ticket is 4.0 hours. Estimates should realistically range from 4.0 to 12 hours in 0.5 hour increments.
 
 Return ONLY a valid JSON object matching this schema:
 {
-  "estimated_hours": <number >= 1.0>,
+  "estimated_hours": <number >= 4.0>,
   "reasoning": "<1-2 sentence concise explanation of required work>"
 }`
 
@@ -231,9 +231,9 @@ Return ONLY a valid JSON object matching this schema:
     const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}"
     const parsed = JSON.parse(rawText)
 
-    // Enforce strict minimum of 2.0 hours rounded to nearest 0.5 hr
-    const rawHours = Number(parsed.estimated_hours) || 2.0
-    const hours = Math.max(2.0, Math.round(rawHours * 2) / 2)
+    // Enforce strict minimum of 4.0 hours rounded to nearest 0.5 hr
+    const rawHours = Number(parsed.estimated_hours) || 4.0
+    const hours = Math.max(4.0, Math.round(rawHours * 2) / 2)
 
     return {
       estimated_hours: hours,
@@ -242,8 +242,8 @@ Return ONLY a valid JSON object matching this schema:
   } catch (err) {
     console.warn("Gemini estimation failed, using fallback:", err)
     return {
-      estimated_hours: ticket.priority === "urgent" ? 3.0 : 2.0,
-      reasoning: "Baseline 2.0+ hour estimate applied due to temporary AI timeout.",
+      estimated_hours: ticket.priority === "urgent" ? 5.0 : 4.0,
+      reasoning: "Baseline 4.0+ hour estimate applied due to temporary AI timeout.",
     }
   }
 }
@@ -468,7 +468,7 @@ export async function POST(req: Request) {
         : DEFAULT_MONTHLY_HOURS
     )
 
-    // Step B: AI Estimation with Google Gemini (Realistic, >= 2.0 hrs)
+    // Step B: AI Estimation with Google Gemini (Realistic, >= 4.0 hrs)
     const { estimated_hours, reasoning } = await estimateHoursWithGemini({
       title,
       description,
