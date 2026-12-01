@@ -10,45 +10,48 @@ import { FAQ } from "@/components/faq"
 import { ContactForm } from "@/components/contact-form"
 import { Footer } from "@/components/footer"
 import { CustomCursor } from "@/components/custom-cursor"
+import { UnderMaintenance } from "@/components/under-maintenance"
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#08080f] text-white overflow-hidden relative">
-      <CustomCursor />
-
-      <Header />
-
-      <div id="hero" className="pt-20">
-        <Hero />
-      </div>
-
-      <TrustedBy />
-
-      <CTA />
-
-      <div id="stats">
-        <Stats />
-      </div>
-
-      <div id="phases">
-        <Phases />
-      </div>
-
-      <div id="systems">
-        <Systems />
-      </div>
-
-      <div id="pricing">
-        <Pricing />
-      </div>
-
-      <FAQ />
-
-      <div id="contact">
-        <ContactForm />
-      </div>
-
-      <Footer />
-    </main>
+    <UnderMaintenance />
   )
 }
+
+<main className="min-h-screen bg-[#08080f] text-white overflow-hidden relative">
+  <CustomCursor />
+
+  <Header />
+
+  <div id="hero" className="pt-20">
+    <Hero />
+  </div>
+
+  <TrustedBy />
+
+  <CTA />
+
+  <div id="stats">
+    <Stats />
+  </div>
+
+  <div id="phases">
+    <Phases />
+  </div>
+
+  <div id="systems">
+    <Systems />
+  </div>
+
+  <div id="pricing">
+    <Pricing />
+  </div>
+
+  <FAQ />
+
+  <div id="contact">
+    <ContactForm />
+  </div>
+
+  <Footer />
+</main>
