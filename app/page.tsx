@@ -12,8 +12,55 @@ import { Footer } from "@/components/footer"
 import { CustomCursor } from "@/components/custom-cursor"
 import { UnderMaintenance } from "@/components/under-maintenance"
 
+const IS_MAINTENANCE = true
+
 export default function Home() {
+  if (IS_MAINTENANCE) {
+    return (
+      <main className="min-h-screen bg-[#08080f] text-white overflow-hidden relative">
+        <CustomCursor />
+        <UnderMaintenance />
+      </main>
+    )
+  }
+
   return (
-    <UnderMaintenance />
+    <main className="min-h-screen bg-[#08080f] text-white overflow-hidden relative">
+      <CustomCursor />
+
+      <Header />
+
+      <div id="hero" className="pt-20">
+        <Hero />
+      </div>
+
+      <TrustedBy />
+
+      <CTA />
+
+      <div id="stats">
+        <Stats />
+      </div>
+
+      <div id="phases">
+        <Phases />
+      </div>
+
+      <div id="systems">
+        <Systems />
+      </div>
+
+      <div id="pricing">
+        <Pricing />
+      </div>
+
+      <FAQ />
+
+      <div id="contact">
+        <ContactForm />
+      </div>
+
+      <Footer />
+    </main>
   )
 }
